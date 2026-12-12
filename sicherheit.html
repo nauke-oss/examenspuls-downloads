@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IWhKz5GYVhx/5uPaKgQk4wt6p4+mGN+gWJT5Z7+q1R8=' 'sha256-+oonqRbTJwtagHMcCNyWuIE+H64W7QRtJ/TUabG9cxc=' 'sha256-dGm2IQhIFPegaZaSPw3rXjkf0CrfA5Q3kyeA1s+rf5s=' 'sha256-djswhu1AOqibUaSAUYUHyR3MdDH4hLXro9BIOhX1Tz8=' 'sha256-DV9JrLsnGrMSqhFeGAngqosutTnHoKjb2YbyeBtokF0=' 'sha256-66DKdvX2x3rj8VbldtIC02/b0CjqQJ+iCrqKUKB83s0=' 'sha256-Yb/vtyG5BtOeCoZ7UUjSl09YXegogHZjv1C8cCn/f3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://ntljihnkgmaudxaxlhoq.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheit &amp; Virenprüfung – Examenspuls</title>
+<meta name="description" content="Jede Version von Examenspuls wird automatisch auf Viren geprüft – mit Microsoft Defender und ClamAV. Ergebnisse und SHA-256-Prüfsummen aller Versionen zum Nachprüfen.">
+<meta property="og:title" content="Examenspuls – Sicherheit &amp; Virenprüfung">
+<meta property="og:description" content="Jede Version wird automatisch auf Viren geprüft. Hier stehen die Ergebnisse zum Nachprüfen.">
+<meta property="og:url" content="https://examenspuls.de/sicherheit.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/logo-96.png?v=6fea936b64">
+<style>@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f4,#0f1716);--card:light-dark(#fff,#162220);--ink:light-dark(#142120,#e6efec);--ink2:light-dark(#4a5856,#a9b9b5);--line:light-dark(#dfe6e2,#26332f);--sage:#3A7D6B;--sage2:light-dark(#e3efe9,#1c3530);--warn:light-dark(#fbf1dc,#3a3020);--bad:light-dark(#fbeee8,#3a2a24)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+h1{font:800 clamp(28px,4.4vw,42px)/1.15 Manrope,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:800 22px/1.25 Manrope,"Segoe UI",system-ui,sans-serif;margin:0 0 10px}
+header,main,footer{max-width:1040px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px Manrope,"Segoe UI",system-ui,sans-serif;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-top:18px;padding-bottom:40px}
+.lead{font-size:18px;color:var(--ink2);max-width:760px;margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.state{display:grid;gap:8px;padding:18px 20px;border-radius:18px;background:var(--sage2)}
+.state.warn{background:var(--warn)}.state.bad{background:var(--bad)}
+.state b.big{font:800 20px/1.3 Manrope,"Segoe UI",system-ui,sans-serif}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.steps b.t{display:block;font:700 16px Manrope,"Segoe UI",system-ui,sans-serif;margin-bottom:4px}
+.small{font-size:14px;color:var(--ink2)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--ink2);font-weight:600}
+td.v{font-weight:700;white-space:nowrap}
+.ok{color:light-dark(#21684f,#7fe0bf);font-weight:600}.no{color:light-dark(#a3361b,#ff9c7c);font-weight:700}.mid{color:var(--ink2)}
+details summary{cursor:pointer;color:var(--ink2)}
+code,.hash{font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all}
+.hash{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.hash span{flex:1}
+button.copy{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:8px;font:inherit;font-size:12.5px;padding:2px 8px;cursor:pointer}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.btn-main{background:var(--sage);border-color:var(--sage);color:#fff}
+footer{padding-bottom:28px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 16px}
+</style>
+<meta property="og:image" content="https://examenspuls.de/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Examenspuls – Lern-App für die Pflegeausbildung">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d2423">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="img/logo-96.png?v=6fea936b64" alt="">Examenspuls</a>
+  <a class="btn btn-main" href="index.html#download">Download</a>
+</header>
+<main>
+  <section>
+    <h1>Sicherheit &amp; Virenprüfung</h1>
+    <p class="lead">Jede Version von Examenspuls wird automatisch auf Viren geprüft – bevor sie veröffentlicht wird und noch einmal, wenn sie zum Download bereitliegt. Hier siehst du das Ergebnis für jede Version und kannst es selbst nachprüfen.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-now">
+    <h2 id="h-now">Aktuelle Version</h2>
+    <div class="state"><b class="big">✅ Version 0.2.289 vom 12.12.2026: kein Virenscanner hat etwas gefunden</b><span>Microsoft Defender: <span class="ok">✓ nichts gefunden</span> · ClamAV: <span class="ok">✓ nichts gefunden</span> · VirusTotal: <a href="https://www.virustotal.com/gui/file/ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5" rel="noopener">selbst ansehen</a></span><span class="small">Geprüft am 12.12.2026, 01:03 Uhr · Defender-Signaturen 1.465.51.0 · ClamAV 1.5.5/28208/Fri Dec 11 06:28:04 2026</span><details><summary>Prüfsummen (SHA-256) anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>83eb7380c8cf467f4cb18732ca60fc9bd794e768d760e4765cfd3447366b7dbe</span><button class="copy" type="button" data-copy="83eb7380c8cf467f4cb18732ca60fc9bd794e768d760e4765cfd3447366b7dbe">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>2e1543a6ed0164cb266936047585057e049c10b732a0a81298b8b9bf538bde0f</span><button class="copy" type="button" data-copy="2e1543a6ed0164cb266936047585057e049c10b732a0a81298b8b9bf538bde0f">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5</span><button class="copy" type="button" data-copy="ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5">Kopieren</button></div></details></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how">So prüfen wir</h2>
+    <ol class="steps">
+      <li><b class="t">1 · Microsoft Defender – vor dem Veröffentlichen</b>Direkt nach dem Bauen prüft der Virenscanner von Windows jede Datei mit tagesaktuellen Signaturen. Findet er etwas, wird die Version <b>gar nicht erst veröffentlicht</b>.</li>
+      <li><b class="t">2 · ClamAV – die echte Download-Datei</b>Danach wird genau die Datei, die du herunterlädst, noch einmal geladen und mit ClamAV geprüft. Die Prüfsumme muss mit dem Build übereinstimmen. Gibt es einen Fund, wird die Version zurückgezogen – Updates bekommen dann automatisch die vorige.</li>
+      <li><b class="t">3 · VirusTotal – über 70 Scanner</b>Du kannst jede Datei selbst kostenlos bei VirusTotal prüfen lassen, wo über 70 Virenscanner verschiedener Hersteller sie ansehen. Der Link in der Tabelle führt direkt zum Bericht der jeweiligen Datei (falls sie dort schon jemand geprüft hat).</li>
+    </ol>
+    <p class="small" style="margin:14px 0 0">Vor jedem Scan prüft ein Selbsttest mit der harmlosen EICAR-Testdatei, dass der Scanner wirklich arbeitet – sonst steht hier „nicht geprüft“ statt „nichts gefunden“. Ehrlich gesagt: Virenscanner finden nicht alles und melden manchmal Fehlalarme. Das Ergebnis heißt: Zum Zeitpunkt der Prüfung hat keiner der genannten Scanner etwas gefunden.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-self">
+    <h2 id="h-self">Selbst nachprüfen</h2>
+    <p style="margin:0 0 8px">Jede Datei hat einen eindeutigen „Fingerabdruck“ (SHA-256-Prüfsumme). Stimmt er mit dem Wert hier überein, ist deine Datei genau die geprüfte – Bit für Bit. So geht’s unter Windows:</p>
+    <ol style="margin:0 0 8px;padding-left:22px">
+      <li>Startmenü öffnen, <b>PowerShell</b> eintippen und starten.</li>
+      <li>Diesen Befehl einfügen und mit Enter bestätigen:</li>
+    </ol>
+    <pre>Get-FileHash "$env:USERPROFILE\Downloads\Examenspuls-setup.exe"</pre>
+    <p style="margin:0">Die lange Zahl unter <b>Hash</b> muss genau so aussehen wie bei deiner Version unten (Groß-/Kleinschreibung egal). Zusätzlich kannst du jede Datei kostenlos selbst auf <a href="https://www.virustotal.com/gui/home/upload" rel="noopener">virustotal.com</a> hochladen – oder über den Link in der Tabelle das vorhandene Ergebnis ansehen.</p>
+    <p class="small" style="margin:12px 0 0"><b>Und die blaue Windows-Warnung?</b> „Der Computer wurde durch Windows geschützt“ (SmartScreen) heißt nicht, dass etwas gefunden wurde. Windows warnt bei jedem neuen Programm ohne kostenpflichtige Herausgeber-Signatur. Wie du trotzdem installierst, steht in der <a href="anleitung.html#s2">Anleitung</a>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-all">
+    <h2 id="h-all">Alle Versionen</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Version</th><th>Veröffentlicht</th><th>Ergebnis</th><th>Microsoft Defender</th><th>ClamAV</th><th>VirusTotal</th><th>Prüfsummen</th></tr></thead>
+        <tbody>
+<tr><td class="v">0.2.289 <span class="small">(aktuell)</span></td><td>12.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>83eb7380c8cf467f4cb18732ca60fc9bd794e768d760e4765cfd3447366b7dbe</span><button class="copy" type="button" data-copy="83eb7380c8cf467f4cb18732ca60fc9bd794e768d760e4765cfd3447366b7dbe">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>2e1543a6ed0164cb266936047585057e049c10b732a0a81298b8b9bf538bde0f</span><button class="copy" type="button" data-copy="2e1543a6ed0164cb266936047585057e049c10b732a0a81298b8b9bf538bde0f">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5</span><button class="copy" type="button" data-copy="ecea1819eb42fcd4aba013a4efee03440b824b5505457241c01e8ad8cefa49c5">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.288</td><td>11.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/14cd121917a1ec0f9599e4df3a6616d6480f1bab7e28319f5f1a2e663e11fb86" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>9a6f0524be520d0a309b23218edaa6e5b7e9f1482f2c65bbd9e4cd7d810f11c2</span><button class="copy" type="button" data-copy="9a6f0524be520d0a309b23218edaa6e5b7e9f1482f2c65bbd9e4cd7d810f11c2">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>827026769e48d8cb02c891991193f9cfb77f7685cf99a4c231e93385febc2f2a</span><button class="copy" type="button" data-copy="827026769e48d8cb02c891991193f9cfb77f7685cf99a4c231e93385febc2f2a">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>14cd121917a1ec0f9599e4df3a6616d6480f1bab7e28319f5f1a2e663e11fb86</span><button class="copy" type="button" data-copy="14cd121917a1ec0f9599e4df3a6616d6480f1bab7e28319f5f1a2e663e11fb86">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.287</td><td>11.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/58169c2be741d0d7483d236df48647c829b1962a9c3a72c80f8eaba01aa92a5c" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>8f4e6e1ae2e87c245c17591eb581c79c0edf7fe9b8a5410ac4f0a11a4ed979fb</span><button class="copy" type="button" data-copy="8f4e6e1ae2e87c245c17591eb581c79c0edf7fe9b8a5410ac4f0a11a4ed979fb">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>a35a7ae3a07b37118cf7e2b809dfc64feadc13a25d938f4140e02867fdd89476</span><button class="copy" type="button" data-copy="a35a7ae3a07b37118cf7e2b809dfc64feadc13a25d938f4140e02867fdd89476">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>58169c2be741d0d7483d236df48647c829b1962a9c3a72c80f8eaba01aa92a5c</span><button class="copy" type="button" data-copy="58169c2be741d0d7483d236df48647c829b1962a9c3a72c80f8eaba01aa92a5c">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.286</td><td>10.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/ca148db3acbb3289e4c757b927039826306d936a3bd6a97619d629042a3b29d7" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>a5b5a11f90feb9d722553f63d6bfe4081ca1ccabd3caa05fa91ffdef6f3fcbb1</span><button class="copy" type="button" data-copy="a5b5a11f90feb9d722553f63d6bfe4081ca1ccabd3caa05fa91ffdef6f3fcbb1">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>5e37a20e1e57999f24021e80c24fabadcfca1e6895baf4e35f37ac27facbb1ac</span><button class="copy" type="button" data-copy="5e37a20e1e57999f24021e80c24fabadcfca1e6895baf4e35f37ac27facbb1ac">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ca148db3acbb3289e4c757b927039826306d936a3bd6a97619d629042a3b29d7</span><button class="copy" type="button" data-copy="ca148db3acbb3289e4c757b927039826306d936a3bd6a97619d629042a3b29d7">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.285</td><td>10.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/346e34673cd5d1088cf9de4c19a2df2f4f4ff09318631f54aff1a39250a5a6d5" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>ad55e23544773f84f126df4b02a6963e57e51bd791560855b925189b13478d05</span><button class="copy" type="button" data-copy="ad55e23544773f84f126df4b02a6963e57e51bd791560855b925189b13478d05">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>371beb5ef692699c404aa6250184be50c0bc268c7ffb7e1ef66d87e6d07f4bb7</span><button class="copy" type="button" data-copy="371beb5ef692699c404aa6250184be50c0bc268c7ffb7e1ef66d87e6d07f4bb7">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>346e34673cd5d1088cf9de4c19a2df2f4f4ff09318631f54aff1a39250a5a6d5</span><button class="copy" type="button" data-copy="346e34673cd5d1088cf9de4c19a2df2f4f4ff09318631f54aff1a39250a5a6d5">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.282</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/f6cdb589ee5d2f99c7c4bff9c7470bb6c55d041cdc66a5037525c87bd76bc365" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>bb5a7b0f8f25d27913716a88d59f3a7ad8721a966b77c5b2f802fbec5f77e7db</span><button class="copy" type="button" data-copy="bb5a7b0f8f25d27913716a88d59f3a7ad8721a966b77c5b2f802fbec5f77e7db">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>c6e98fd76d1e6eecc7658e27d3a8ccd68e63d683861882a3d17360b1eb101478</span><button class="copy" type="button" data-copy="c6e98fd76d1e6eecc7658e27d3a8ccd68e63d683861882a3d17360b1eb101478">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>f6cdb589ee5d2f99c7c4bff9c7470bb6c55d041cdc66a5037525c87bd76bc365</span><button class="copy" type="button" data-copy="f6cdb589ee5d2f99c7c4bff9c7470bb6c55d041cdc66a5037525c87bd76bc365">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.281</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/d3063ad8c2653e3607ed86900f502593dccd1c4bcd697c18ff042c9399531313" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>b34563badeced12041854fa70205884c178927e48915801b65de47d771bd2156</span><button class="copy" type="button" data-copy="b34563badeced12041854fa70205884c178927e48915801b65de47d771bd2156">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>7c68ac1b5557b26a4e9c77f3d63017a283646096c3c30a0039e078451dbabe1a</span><button class="copy" type="button" data-copy="7c68ac1b5557b26a4e9c77f3d63017a283646096c3c30a0039e078451dbabe1a">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>d3063ad8c2653e3607ed86900f502593dccd1c4bcd697c18ff042c9399531313</span><button class="copy" type="button" data-copy="d3063ad8c2653e3607ed86900f502593dccd1c4bcd697c18ff042c9399531313">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.280</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/63418226b6f0b940ce049d6260e09875ec11550742326c3820929e268e50f72f" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>6037de4bfa43973cb45921fa1cebff39de951eadc9c23332fb6d963debcf1dc8</span><button class="copy" type="button" data-copy="6037de4bfa43973cb45921fa1cebff39de951eadc9c23332fb6d963debcf1dc8">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>e17e4735c42028a55011df1d307b1df676cd2653e1a39e031ab46271052d5fcf</span><button class="copy" type="button" data-copy="e17e4735c42028a55011df1d307b1df676cd2653e1a39e031ab46271052d5fcf">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>63418226b6f0b940ce049d6260e09875ec11550742326c3820929e268e50f72f</span><button class="copy" type="button" data-copy="63418226b6f0b940ce049d6260e09875ec11550742326c3820929e268e50f72f">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.279</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/8da696eaaa6f8b78936b5ce84338be97491db8b2c79979e36ef9ab1709f39db7" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>348a94bc0272030efed4f7f32358ff558022efbd68f8fc3bfba16461fecdd486</span><button class="copy" type="button" data-copy="348a94bc0272030efed4f7f32358ff558022efbd68f8fc3bfba16461fecdd486">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>3b49a0d4a4fda8233a877d224c4ce791fb269db086140708bffd7fcd6d4110d2</span><button class="copy" type="button" data-copy="3b49a0d4a4fda8233a877d224c4ce791fb269db086140708bffd7fcd6d4110d2">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>8da696eaaa6f8b78936b5ce84338be97491db8b2c79979e36ef9ab1709f39db7</span><button class="copy" type="button" data-copy="8da696eaaa6f8b78936b5ce84338be97491db8b2c79979e36ef9ab1709f39db7">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.277</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/2000adc801f80e65e0ffe321e483b56e7d5f9a79fe2b8fb06a1e7556f5790d0a" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>e05785ade5385c185627f2bf933cb86717d65b847e41f8a948762e060c238c4d</span><button class="copy" type="button" data-copy="e05785ade5385c185627f2bf933cb86717d65b847e41f8a948762e060c238c4d">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>f086bb6eb9d77af406e91f6f163ca81282e95becb7fc72cec13184153f75b700</span><button class="copy" type="button" data-copy="f086bb6eb9d77af406e91f6f163ca81282e95becb7fc72cec13184153f75b700">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>2000adc801f80e65e0ffe321e483b56e7d5f9a79fe2b8fb06a1e7556f5790d0a</span><button class="copy" type="button" data-copy="2000adc801f80e65e0ffe321e483b56e7d5f9a79fe2b8fb06a1e7556f5790d0a">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.275</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/47ecadf398a25a3dcdf63a2e20040cf8323f143e7e0af6cedf55ce0a6d0be5b8" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>94698b7b87ef20f55dbff28023cc4767c58f6f9102a1e97b2e78b910106ed0a8</span><button class="copy" type="button" data-copy="94698b7b87ef20f55dbff28023cc4767c58f6f9102a1e97b2e78b910106ed0a8">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>5e0d8bbdecb98815c47e5b1e026f3da3ff097571685862c601c76a9c831fe011</span><button class="copy" type="button" data-copy="5e0d8bbdecb98815c47e5b1e026f3da3ff097571685862c601c76a9c831fe011">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>47ecadf398a25a3dcdf63a2e20040cf8323f143e7e0af6cedf55ce0a6d0be5b8</span><button class="copy" type="button" data-copy="47ecadf398a25a3dcdf63a2e20040cf8323f143e7e0af6cedf55ce0a6d0be5b8">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.274</td><td>07.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/7f3fe46757104644bad1c813ff1d2360196c8b0869870edc9ff29016aab11d9c" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>b9d4bc7cc0d95238fa469388eac596d0342fb961234075f4addf9da2a1bd13e7</span><button class="copy" type="button" data-copy="b9d4bc7cc0d95238fa469388eac596d0342fb961234075f4addf9da2a1bd13e7">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>156da16dcb644475462f8521e04951e0b0b0494f8b4000309b1ba08f67212b88</span><button class="copy" type="button" data-copy="156da16dcb644475462f8521e04951e0b0b0494f8b4000309b1ba08f67212b88">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>7f3fe46757104644bad1c813ff1d2360196c8b0869870edc9ff29016aab11d9c</span><button class="copy" type="button" data-copy="7f3fe46757104644bad1c813ff1d2360196c8b0869870edc9ff29016aab11d9c">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.273</td><td>06.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/16207424eb056bde0f9102502065a53e59613164f70b767be75677d6ebbd0a18" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>892c81c38843ac036fe7494787f663d38dcd1b00d687b9b85ca32d4a8adeb5b6</span><button class="copy" type="button" data-copy="892c81c38843ac036fe7494787f663d38dcd1b00d687b9b85ca32d4a8adeb5b6">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>47284f5f32c6d5768120f1028408831ad7d5506b4d40acb635a6d71d933cb639</span><button class="copy" type="button" data-copy="47284f5f32c6d5768120f1028408831ad7d5506b4d40acb635a6d71d933cb639">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>16207424eb056bde0f9102502065a53e59613164f70b767be75677d6ebbd0a18</span><button class="copy" type="button" data-copy="16207424eb056bde0f9102502065a53e59613164f70b767be75677d6ebbd0a18">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.272</td><td>06.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/656697a13c5ddeadffc39a932e6656f540fbc074733f5fce38d89ca5bc32659d" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>dd7d92a7551c558a2bb5af55f636ff579edd29e9d20b97d01f5b77e3b7c7779b</span><button class="copy" type="button" data-copy="dd7d92a7551c558a2bb5af55f636ff579edd29e9d20b97d01f5b77e3b7c7779b">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>b4ce197ff3b8397c3f6ff205395527a1770647a19d8c8bf68f1e3e45f2e851f8</span><button class="copy" type="button" data-copy="b4ce197ff3b8397c3f6ff205395527a1770647a19d8c8bf68f1e3e45f2e851f8">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>656697a13c5ddeadffc39a932e6656f540fbc074733f5fce38d89ca5bc32659d</span><button class="copy" type="button" data-copy="656697a13c5ddeadffc39a932e6656f540fbc074733f5fce38d89ca5bc32659d">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.271</td><td>06.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/88b8bf7f2a922e215b104bd10db03d15354774019034b602228c6cff84383439" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>d5c7eca5bb99104fa7b8329865670edbe32de299ea9f2e6a43990b8bf6416528</span><button class="copy" type="button" data-copy="d5c7eca5bb99104fa7b8329865670edbe32de299ea9f2e6a43990b8bf6416528">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>d668514b8b59f8ab5ada53b48bc9a39c6a7fe730190c89e2094816b0e0a32255</span><button class="copy" type="button" data-copy="d668514b8b59f8ab5ada53b48bc9a39c6a7fe730190c89e2094816b0e0a32255">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>88b8bf7f2a922e215b104bd10db03d15354774019034b602228c6cff84383439</span><button class="copy" type="button" data-copy="88b8bf7f2a922e215b104bd10db03d15354774019034b602228c6cff84383439">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.270</td><td>06.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/9cfd924fbafc335bbd24bd3042a64837e914ebbccbbd401cbe6d3ee10ddc5539" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>93e16c1654b843d590811008aa77bc289e20619715feff26626948603c93924e</span><button class="copy" type="button" data-copy="93e16c1654b843d590811008aa77bc289e20619715feff26626948603c93924e">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>f75488076781e3b9ed02690df4a0140264bef4ebef4f1b34d3d2c7d58243de99</span><button class="copy" type="button" data-copy="f75488076781e3b9ed02690df4a0140264bef4ebef4f1b34d3d2c7d58243de99">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>9cfd924fbafc335bbd24bd3042a64837e914ebbccbbd401cbe6d3ee10ddc5539</span><button class="copy" type="button" data-copy="9cfd924fbafc335bbd24bd3042a64837e914ebbccbbd401cbe6d3ee10ddc5539">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.269</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/6a0c3522bfa06807afb2fa2e71adbe18a1075acfefc117b2756807ec1634588c" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>89c960d162180a3b54a0403b8cd3e0d41f1d79df96afa7efb1690921b8e91b19</span><button class="copy" type="button" data-copy="89c960d162180a3b54a0403b8cd3e0d41f1d79df96afa7efb1690921b8e91b19">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>ba9848ba9320d4cc6fb4141fc97423f44b3c62eab820ccaff2f221a6ef3a05a4</span><button class="copy" type="button" data-copy="ba9848ba9320d4cc6fb4141fc97423f44b3c62eab820ccaff2f221a6ef3a05a4">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>6a0c3522bfa06807afb2fa2e71adbe18a1075acfefc117b2756807ec1634588c</span><button class="copy" type="button" data-copy="6a0c3522bfa06807afb2fa2e71adbe18a1075acfefc117b2756807ec1634588c">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.268</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/8ede305f1c4a7853c74d1d7b019ca5ee37fea99cafd7746d6d3920cbb8696855" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>75839f2c284d961fda12aba5a1a15e09a08c4c7bcf02e8ab82ed5348dc32f23f</span><button class="copy" type="button" data-copy="75839f2c284d961fda12aba5a1a15e09a08c4c7bcf02e8ab82ed5348dc32f23f">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>672ac961c48d3c274b7287c2f25b777b23c9fa9b6b444c88f90e7f67209a77bc</span><button class="copy" type="button" data-copy="672ac961c48d3c274b7287c2f25b777b23c9fa9b6b444c88f90e7f67209a77bc">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>8ede305f1c4a7853c74d1d7b019ca5ee37fea99cafd7746d6d3920cbb8696855</span><button class="copy" type="button" data-copy="8ede305f1c4a7853c74d1d7b019ca5ee37fea99cafd7746d6d3920cbb8696855">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.264</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/02fbb9a1e5682e63784d659d49cffa9f0567616382ca6648e089e8ab489c9779" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>a788fd1008ee091b6e73f4d33fb754c3fddd496b0819dc7d5739185aa01e2ef4</span><button class="copy" type="button" data-copy="a788fd1008ee091b6e73f4d33fb754c3fddd496b0819dc7d5739185aa01e2ef4">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>8c73c6e558b08e856611c4c66903e7018504dacb1572159a640a1e2f0ecbf058</span><button class="copy" type="button" data-copy="8c73c6e558b08e856611c4c66903e7018504dacb1572159a640a1e2f0ecbf058">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>02fbb9a1e5682e63784d659d49cffa9f0567616382ca6648e089e8ab489c9779</span><button class="copy" type="button" data-copy="02fbb9a1e5682e63784d659d49cffa9f0567616382ca6648e089e8ab489c9779">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.263</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/6e1ab1db0bc95fb949ee937ea326baa0892f29e72404159a950bb97ff177ca82" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>b7b33228f3c828bb89304f4cc490c25079e37e93e6609dbdfb2e6e7328cd5b61</span><button class="copy" type="button" data-copy="b7b33228f3c828bb89304f4cc490c25079e37e93e6609dbdfb2e6e7328cd5b61">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>06d66a4eaf57a697e24cd86f5ade9f9ed11604df02cb8ad681b974781e011e5f</span><button class="copy" type="button" data-copy="06d66a4eaf57a697e24cd86f5ade9f9ed11604df02cb8ad681b974781e011e5f">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>6e1ab1db0bc95fb949ee937ea326baa0892f29e72404159a950bb97ff177ca82</span><button class="copy" type="button" data-copy="6e1ab1db0bc95fb949ee937ea326baa0892f29e72404159a950bb97ff177ca82">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.262</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/5b047fa96b77cde3cfdb0406787dbe3271d2407bdbf7324f8942692284741b61" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>379be654c2bf4d24846d518cb85ac398c9d4fe86770b4bb15f29549062a14fc6</span><button class="copy" type="button" data-copy="379be654c2bf4d24846d518cb85ac398c9d4fe86770b4bb15f29549062a14fc6">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>a35fa4c8419cbf386469eb82f2353627fdf8a24b46509523075244f7e27e08bb</span><button class="copy" type="button" data-copy="a35fa4c8419cbf386469eb82f2353627fdf8a24b46509523075244f7e27e08bb">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>5b047fa96b77cde3cfdb0406787dbe3271d2407bdbf7324f8942692284741b61</span><button class="copy" type="button" data-copy="5b047fa96b77cde3cfdb0406787dbe3271d2407bdbf7324f8942692284741b61">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.261</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/a6e73c810837a58101a879f2faf10bbb450e18b8668b1b08b7301f53d55b7f6e" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>4e9aad749866a42b2ce74bd6b18e92d3b7032e59165ca26e48fd28cb1b076587</span><button class="copy" type="button" data-copy="4e9aad749866a42b2ce74bd6b18e92d3b7032e59165ca26e48fd28cb1b076587">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>95988f324d4e4a669b2d48240c7837d1da11fc3ceca5704ce0c8f38a14ba9fb3</span><button class="copy" type="button" data-copy="95988f324d4e4a669b2d48240c7837d1da11fc3ceca5704ce0c8f38a14ba9fb3">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>a6e73c810837a58101a879f2faf10bbb450e18b8668b1b08b7301f53d55b7f6e</span><button class="copy" type="button" data-copy="a6e73c810837a58101a879f2faf10bbb450e18b8668b1b08b7301f53d55b7f6e">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.260</td><td>05.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/7ff4b48c874491435a4d1f235d0ac4015686b3e0a929a8bcabcf0e4c6ebe6350" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>4384551d43d0671c0d2ddfa43f15854caeec898f43a7e781257b5ff95b6c6b35</span><button class="copy" type="button" data-copy="4384551d43d0671c0d2ddfa43f15854caeec898f43a7e781257b5ff95b6c6b35">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>c1e4fd490ab9e551b88b3aec78dc2c0ace68933476e37a71b991692440090ef2</span><button class="copy" type="button" data-copy="c1e4fd490ab9e551b88b3aec78dc2c0ace68933476e37a71b991692440090ef2">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>7ff4b48c874491435a4d1f235d0ac4015686b3e0a929a8bcabcf0e4c6ebe6350</span><button class="copy" type="button" data-copy="7ff4b48c874491435a4d1f235d0ac4015686b3e0a929a8bcabcf0e4c6ebe6350">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.194</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/e730c5cb8076792dda61e7abcd2931148b56d71b756cd9bb50512c963498c4a8" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>436f099dab750fe93bda5f0e11effe0cc743a6523d5ef29a9d7e227f7d5044ab</span><button class="copy" type="button" data-copy="436f099dab750fe93bda5f0e11effe0cc743a6523d5ef29a9d7e227f7d5044ab">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>37c590089342a825ac996d59eaffcd8ec60af7ae02913dc8e10a39b78021b4ac</span><button class="copy" type="button" data-copy="37c590089342a825ac996d59eaffcd8ec60af7ae02913dc8e10a39b78021b4ac">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>e730c5cb8076792dda61e7abcd2931148b56d71b756cd9bb50512c963498c4a8</span><button class="copy" type="button" data-copy="e730c5cb8076792dda61e7abcd2931148b56d71b756cd9bb50512c963498c4a8">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.179</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/ae95431801a6711c5a5d06ac93c0d8fcd5a042a358420317f799993f5f94bead" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>a0c26bdb8f9adcbc83e5bcf654bcabc82a3871f688de268c08e707d3df6b3941</span><button class="copy" type="button" data-copy="a0c26bdb8f9adcbc83e5bcf654bcabc82a3871f688de268c08e707d3df6b3941">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>202c37ca9d794372fd0b48c1f1860739c609ff47a8df4010b8b24f63b4a4a5a1</span><button class="copy" type="button" data-copy="202c37ca9d794372fd0b48c1f1860739c609ff47a8df4010b8b24f63b4a4a5a1">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ae95431801a6711c5a5d06ac93c0d8fcd5a042a358420317f799993f5f94bead</span><button class="copy" type="button" data-copy="ae95431801a6711c5a5d06ac93c0d8fcd5a042a358420317f799993f5f94bead">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.170</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/5dc3f807b5e7d2f8c437a7268e36d6dba9ab2414f7050d6d36a8e23996824edf" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>93902e73228ed9c00a747d8c6d087c9446727c0fd9e9519981ffb98c548fa817</span><button class="copy" type="button" data-copy="93902e73228ed9c00a747d8c6d087c9446727c0fd9e9519981ffb98c548fa817">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>5950287dce2df75feca4845b801597fc07354da9df4363e3c2442225d39bb8ea</span><button class="copy" type="button" data-copy="5950287dce2df75feca4845b801597fc07354da9df4363e3c2442225d39bb8ea">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>5dc3f807b5e7d2f8c437a7268e36d6dba9ab2414f7050d6d36a8e23996824edf</span><button class="copy" type="button" data-copy="5dc3f807b5e7d2f8c437a7268e36d6dba9ab2414f7050d6d36a8e23996824edf">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.169</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/c7fe82bf42e42cb1523794d914cf3324a8cdd1da9ce2adcb6ba153743690de61" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>62627b4d81f0b611557d02c1fdad85667b6d99ef9d059b1af6c47a52a95e5b0e</span><button class="copy" type="button" data-copy="62627b4d81f0b611557d02c1fdad85667b6d99ef9d059b1af6c47a52a95e5b0e">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>2a24b3f0fc331d9e200e32d5e9f065b219ac3bc86834b6e5f6f215ec3bc0d074</span><button class="copy" type="button" data-copy="2a24b3f0fc331d9e200e32d5e9f065b219ac3bc86834b6e5f6f215ec3bc0d074">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>c7fe82bf42e42cb1523794d914cf3324a8cdd1da9ce2adcb6ba153743690de61</span><button class="copy" type="button" data-copy="c7fe82bf42e42cb1523794d914cf3324a8cdd1da9ce2adcb6ba153743690de61">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.167</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/ce4734e9dfb9a210c2600e0ce295c2c3d8816d502179a20d6fd619bab8ea04ad" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>b899e9651c8518b639d3d58cefd21b342b268b38f55726c6483bf2684ac4745b</span><button class="copy" type="button" data-copy="b899e9651c8518b639d3d58cefd21b342b268b38f55726c6483bf2684ac4745b">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>64e6987c64e65a048609aefb4752dab16c5b422538923e8c3964e952be1422da</span><button class="copy" type="button" data-copy="64e6987c64e65a048609aefb4752dab16c5b422538923e8c3964e952be1422da">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ce4734e9dfb9a210c2600e0ce295c2c3d8816d502179a20d6fd619bab8ea04ad</span><button class="copy" type="button" data-copy="ce4734e9dfb9a210c2600e0ce295c2c3d8816d502179a20d6fd619bab8ea04ad">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.165</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/f2b39e15c3e4b6b0f9eec0483f6cc8c98d2755f03a7b709af0960cafa2dbc9ca" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>9b31f8994a4821b3641e37e1b20199bc944620f050958dc70f75f88f393358ef</span><button class="copy" type="button" data-copy="9b31f8994a4821b3641e37e1b20199bc944620f050958dc70f75f88f393358ef">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>04747c63c5646c5d7de82a05c926ce1ee76e2ed5ec208bd4b30d0d4e0b12abe5</span><button class="copy" type="button" data-copy="04747c63c5646c5d7de82a05c926ce1ee76e2ed5ec208bd4b30d0d4e0b12abe5">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>f2b39e15c3e4b6b0f9eec0483f6cc8c98d2755f03a7b709af0960cafa2dbc9ca</span><button class="copy" type="button" data-copy="f2b39e15c3e4b6b0f9eec0483f6cc8c98d2755f03a7b709af0960cafa2dbc9ca">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.157</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/49a0f4cbee8bdf53ba09164e0a6339c6860e208631a536813a5ce68165ad7b06" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>4bdd94d5b1b56120e86ab27194d3f62d5787865d9bd34b77839ad0c8aa6831ae</span><button class="copy" type="button" data-copy="4bdd94d5b1b56120e86ab27194d3f62d5787865d9bd34b77839ad0c8aa6831ae">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>a71b3d96450693fbebaabfc21834193ee8c9725a43ed7af1c529153e7d2d201e</span><button class="copy" type="button" data-copy="a71b3d96450693fbebaabfc21834193ee8c9725a43ed7af1c529153e7d2d201e">Kopieren</button></div><div class="hash"><span><b>Examenspuls-setup.exe</b><br>49a0f4cbee8bdf53ba09164e0a6339c6860e208631a536813a5ce68165ad7b06</span><button class="copy" type="button" data-copy="49a0f4cbee8bdf53ba09164e0a6339c6860e208631a536813a5ce68165ad7b06">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.147</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="mid">–</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/f450a0a356563d47a7abb2d0e1afa91f4c7ca4a374ecfd3a3bfd80a126d0331d" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-setup.exe</b><br>f450a0a356563d47a7abb2d0e1afa91f4c7ca4a374ecfd3a3bfd80a126d0331d</span><button class="copy" type="button" data-copy="f450a0a356563d47a7abb2d0e1afa91f4c7ca4a374ecfd3a3bfd80a126d0331d">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>0abd143bbf5af03e3cef8c9ee72a125a8888c7ad8058fdb3681cffbba2fd6e58</span><button class="copy" type="button" data-copy="0abd143bbf5af03e3cef8c9ee72a125a8888c7ad8058fdb3681cffbba2fd6e58">Kopieren</button></div><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>7b35e6259b53f0b27a9daa7551c8d07cc3a82faa62f9a1d34579ec4e0081f79d</span><button class="copy" type="button" data-copy="7b35e6259b53f0b27a9daa7551c8d07cc3a82faa62f9a1d34579ec4e0081f79d">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.146</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="mid">–</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/ba370021b7b9b67121aa4ed12f69e9220192852bd0820b9c72dc9da12b827d9b" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-setup.exe</b><br>ba370021b7b9b67121aa4ed12f69e9220192852bd0820b9c72dc9da12b827d9b</span><button class="copy" type="button" data-copy="ba370021b7b9b67121aa4ed12f69e9220192852bd0820b9c72dc9da12b827d9b">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>a102d65bbdb3ebe1b56d74cb497a5aa4647bab91168868d446014e9a30b51689</span><button class="copy" type="button" data-copy="a102d65bbdb3ebe1b56d74cb497a5aa4647bab91168868d446014e9a30b51689">Kopieren</button></div><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>87a29ed3625cd0054d959c2a5a8c9a00f72982bda3d51291cd10eb08906e1318</span><button class="copy" type="button" data-copy="87a29ed3625cd0054d959c2a5a8c9a00f72982bda3d51291cd10eb08906e1318">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.145</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="mid">–</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/07eacd1e415fd97db29183f3dbdc5c26ad27a4ab3ef3537e3d7174b2f7bb78db" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-setup.exe</b><br>07eacd1e415fd97db29183f3dbdc5c26ad27a4ab3ef3537e3d7174b2f7bb78db</span><button class="copy" type="button" data-copy="07eacd1e415fd97db29183f3dbdc5c26ad27a4ab3ef3537e3d7174b2f7bb78db">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>03c9bddc9802f3af5510dff23505e048023a0d5569a1c5bf6c9f818409fedbc2</span><button class="copy" type="button" data-copy="03c9bddc9802f3af5510dff23505e048023a0d5569a1c5bf6c9f818409fedbc2">Kopieren</button></div><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>0afdb5a5b5b65bfce91c33027b53f71a0a729f48a4226164657f3e69684af5a0</span><button class="copy" type="button" data-copy="0afdb5a5b5b65bfce91c33027b53f71a0a729f48a4226164657f3e69684af5a0">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.143</td><td>04.12.2026</td><td><span class="ok">✓ sauber</span></td><td><span class="mid">–</span></td><td><span class="ok">✓ nichts gefunden</span></td><td><a href="https://www.virustotal.com/gui/file/db00b67c629a85ea8d76da7b7c6ccf7a7022658cf846f0fb666722afb8fede31" rel="noopener">selbst ansehen</a></td><td><details><summary>anzeigen</summary><div class="hash"><span><b>Examenspuls-setup.exe</b><br>db00b67c629a85ea8d76da7b7c6ccf7a7022658cf846f0fb666722afb8fede31</span><button class="copy" type="button" data-copy="db00b67c629a85ea8d76da7b7c6ccf7a7022658cf846f0fb666722afb8fede31">Kopieren</button></div><div class="hash"><span><b>Examenspuls-portable.exe</b><br>281cbc8966ed8150226b32ccdea113dc1e5c51c0a3ff9d680613e278b98cf19f</span><button class="copy" type="button" data-copy="281cbc8966ed8150226b32ccdea113dc1e5c51c0a3ff9d680613e278b98cf19f">Kopieren</button></div><div class="hash"><span><b>Examenspuls-Admin-setup.exe</b><br>ef38de55dae1c83d6ce11dc223e3f1c50091b273d68a63057b23a5b8c73a63f7</span><button class="copy" type="button" data-copy="ef38de55dae1c83d6ce11dc223e3f1c50091b273d68a63057b23a5b8c73a63f7">Kopieren</button></div></details></td></tr>
+<tr><td class="v">0.2.127 – linux</td><td>bis 06.12.2026</td><td colspan="5" class="mid">Ältere Versionen aus der Zeit vor der automatischen Virenprüfung (eingeführt am 04.12.2026). Bitte nutze die aktuelle Version – das Programm aktualisiert sich beim Start von selbst.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:12px 0 0">Stand dieser Seite: 12.12.2026, 03:37 Uhr · Alle Dateien liegen öffentlich bei <a href="https://github.com/nauke-oss/examenspuls-downloads/releases" rel="noopener">GitHub (examenspuls-downloads)</a>, dort steht das Ergebnis auch in den Versionshinweisen. Etwas Verdächtiges bemerkt? Schreib an <a href="mailto:support@examenspuls.de">support@examenspuls.de</a>.</p>
+  </section>
+</main>
+<footer><span>© 2026 Max Nowak · Examenspuls Beta</span><a href="index.html">Startseite</a><a href="anleitung.html">Anleitung</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></footer>
+<script>
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-copy]');
+  if (!b) return;
+  navigator.clipboard.writeText(b.dataset.copy).then(() => { const t = b.textContent; b.textContent = 'Kopiert ✓'; setTimeout(() => { b.textContent = t; }, 1500); }, () => {});
+});
+</script>
+<!-- Handy-Menü: Unter 900 px Breite wird die Kopfzeilen-Navigation zum Menü-Knopf (≡). Auf sehr schmalen Bildschirmen
+     wandert auch der Knopf rechts oben (Download / Pilot anfragen) ins Menü. -->
+<style>
+header .brand{white-space:nowrap}
+/* PC: zu viele Menüpunkte → „Mehr ▾“ (nur Kopfzeilen mit data-more) */
+.nav-more-wrap{position:relative;flex:none}
+.nav-more-wrap[hidden]{display:none}
+.nav-more-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 2px;border:0;background:none;font:inherit;color:var(--ink2,#4a5856);cursor:pointer}
+.nav-more-btn:hover,.nav-more-btn[aria-expanded="true"]{color:var(--ink,#142120)}
+.nav-more-btn svg{transition:transform .15s}.nav-more-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 12px);z-index:30;min-width:210px;display:flex;flex-direction:column;padding:6px;background:var(--card,#fff);border:1px solid var(--line,#dfe5e2);border-radius:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4)}
+.nav-more-menu[hidden]{display:none}
+.nav-more-menu a{padding:10px 12px;border-radius:10px;white-space:nowrap}
+.nav-more-menu a:hover,.nav-more-menu a:focus-visible{background:color-mix(in srgb,var(--sage,#3A7D6B) 12%,transparent)}
+@media(max-width:900px){.nav-more-wrap{display:none!important}}
+.mnav-btn,header nav .mnav-cta{display:none}
+@media(max-width:900px){
+  header .mnav-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;flex:none;border:1px solid var(--line,#dfe5e2);border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+  header > .btn + .mnav-btn{margin-left:8px}
+  header > .btn{margin-left:auto}
+  header.mnav-open > nav{display:flex!important;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;padding:6px max(5vw,16px) 16px;background:var(--bg,#f6f7f5);border-bottom:1px solid var(--line,#dfe5e2);box-shadow:0 22px 30px -20px rgba(0,0,0,.35);max-height:calc(100vh - 70px);overflow-y:auto}
+  header.mnav-open > nav a{display:block;padding:13px 4px;font-size:17px;border-bottom:1px solid var(--line,#e3e8e5);color:inherit}
+  header.mnav-open > nav a:last-child{border-bottom:0}
+  header.mnav-open > nav a[aria-current="page"]{font-weight:700}
+}
+@media(max-width:480px){
+  header > .btn{display:none}
+  header > .btn + .mnav-btn{margin-left:auto}
+  header .beta{display:none}
+  header.mnav-open > nav .mnav-cta{display:flex;justify-content:center;margin-top:12px;padding:13px 16px;border:0;border-radius:12px;background:#3A7D6B;color:#fff;font-weight:700}
+}
+</style>
+<script>
+{
+  const h = document.querySelector('header'), nav = h && h.querySelector(':scope > nav');
+  if (nav) {
+    nav.id = nav.id || 'mnav';
+    const cta = h.querySelector(':scope > a.btn');
+    if (cta) { const c = cta.cloneNode(true); c.removeAttribute('style'); c.className = 'mnav-cta'; nav.appendChild(c); }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mnav-btn'; b.setAttribute('aria-controls', nav.id); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Menü öffnen');
+    const icon = open => (open
+      ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+      : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>');
+    b.innerHTML = icon(false);
+    h.appendChild(b);
+    const set = open => {
+      h.classList.toggle('mnav-open', open); b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen'); b.innerHTML = icon(open);
+    };
+    b.addEventListener('click', e => { e.stopPropagation(); set(!h.classList.contains('mnav-open')); });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', e => { if (h.classList.contains('mnav-open') && !h.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('mnav-open')) { set(false); b.focus(); } });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) set(false); });
+    // PC: Menüpunkte, die nicht mehr in die Zeile passen (kleines Fenster, Zoom), wandern ins „Mehr ▾“-Menü –
+    // zuerst die mit der höchsten data-prio. Shop, Anmelden und der Download-Knopf bleiben immer sichtbar.
+    if (nav.hasAttribute('data-more')) {
+      const links = [...nav.querySelectorAll(':scope > a')].filter(a => !a.matches('.nav-shop,.nav-login,.mnav-cta'));
+      const wrap = document.createElement('div'); wrap.className = 'nav-more-wrap'; wrap.hidden = true;
+      const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'nav-more-btn';
+      mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'nav-more-menu');
+      mb.innerHTML = 'Mehr <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      const menu = document.createElement('div'); menu.className = 'nav-more-menu'; menu.id = 'nav-more-menu'; menu.hidden = true;
+      wrap.append(mb, menu);
+      const anchor = links[links.length - 1]; if (anchor) anchor.after(wrap);
+      const openMenu = open => { menu.hidden = !open; mb.setAttribute('aria-expanded', String(open)); };
+      mb.addEventListener('click', e => { e.stopPropagation(); openMenu(menu.hidden); });
+      menu.addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
+      document.addEventListener('click', e => { if (!menu.hidden && !wrap.contains(e.target)) openMenu(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { openMenu(false); mb.focus(); } });
+      const drop = [...links].sort((a, b) => (Number(b.dataset.prio) || links.indexOf(b) + 100) - (Number(a.dataset.prio) || links.indexOf(a) + 100));
+      const fit = () => {
+        openMenu(false);
+        for (const a of links) nav.insertBefore(a, wrap); // alle zurück, Reihenfolge wie im HTML
+        wrap.hidden = true;
+        if (innerWidth <= 900) return; // Handy: das ≡-Menü zeigt alles
+        const tooWide = () => nav.scrollWidth > nav.clientWidth + 1 || h.scrollWidth > h.clientWidth + 1;
+        for (const a of drop) {
+          if (!tooWide()) break;
+          wrap.hidden = false;
+          menu.appendChild(a);
+          [...menu.children].sort((x, y) => links.indexOf(x) - links.indexOf(y)).forEach(x => menu.appendChild(x));
+        }
+      };
+      let raf = 0; const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+      fit(); addEventListener('resize', later); document.fonts?.ready.then(later);
+      new MutationObserver(later).observe(h, { attributes: true, attributeFilter: ['class'], subtree: false });
+      document.body && new MutationObserver(later).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+}
+</script>
+
+<!-- Empfehlungslink (examenspuls.de/?ref=CODE): Code an die Links zu den eigenen Seiten weitergeben (damit er im Shop
+     ankommt), den Aufruf einmal zählen (nur Tageszähler je Code beim Lizenz-Server) und den Rabatt anzeigen.
+     Ohne Cookies und ohne Speichern im Browser – der Code steht nur in der Adresse. -->
+<style>
+.ref-pill{position:fixed;left:72px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;max-width:min(440px,calc(100vw - 180px));display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:16px;background:#0d2423;color:#eaf6f2;font:14px/1.4 Inter,"Segoe UI",system-ui,sans-serif;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.ref-pill b{color:#7fe0bf}.ref-pill a{color:inherit}.ref-pill button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer;padding:0 0 0 4px;line-height:1}
+</style>
+<script>
+(() => {
+  const ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{4,16}$/.test(ref)) return;
+  const API = 'https://ntljihnkgmaudxaxlhoq.supabase.co/functions/v1/affiliate';
+  for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (!h || h.startsWith('#') || /^(mailto|tel):/i.test(h)) continue;
+    let u; try { u = new URL(h, location.href); } catch { continue; }
+    if (u.origin !== location.origin || /(impressum|datenschutz|nutzungsbedingungen|partnerbedingungen)\.html$/.test(u.pathname)) continue;
+    u.searchParams.set('ref', ref);
+    a.setAttribute('href', u.pathname + u.search + u.hash);
+  }
+  const call = body => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+  let fromHere = false; try { fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch { /* egal */ }
+  if (!fromHere) call({ action: 'visit', code: ref }).catch(() => {});
+  if (document.querySelector('[data-ref-box]')) return; // der Shop zeigt den Code selbst an
+  call({ action: 'check', code: ref }).then(r => {
+    if (!r.ok || !r.valid || !r.discount) return;
+    const p = document.createElement('div');
+    p.className = 'ref-pill'; p.setAttribute('role', 'status');
+    const open = Date.now() >= Date.parse('2026-12-24T00:00:00+01:00');
+    p.innerHTML = open
+      ? '<span>🎁 Mit dem Empfehlungscode <b></b> sparst du <b></b> im <a href="shop.html">Lizenz-Shop</a> – er ist schon eingetragen.</span><button type="button" aria-label="Hinweis schließen">×</button>'
+      : '<span>🎁 Empfehlungscode <b></b>: <b></b> Rabatt im <a href="shop.html">Lizenz-Shop</a>, sobald er am 24.12. öffnet – über diesen Link ist der Code dann schon eingetragen.</span><button type="button" aria-label="Hinweis schließen">×</button>';
+    const [c, d] = p.querySelectorAll('b'); c.textContent = r.code; d.textContent = r.discount + ' %';
+    p.querySelector('a').href = 'shop.html?ref=' + encodeURIComponent(r.code);
+    p.querySelector('button').addEventListener('click', () => p.remove());
+    document.body.appendChild(p);
+  }).catch(() => {});
+})();
+</script>
+
+<!-- Support-Chat (KI) mit Ticket – wird von tools/make-website.mjs vor </body> jeder Seite eingesetzt. -->
+<style>
+#ptc-btn{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 14px;border-radius:999px;border:0;background:#3A7D6B;color:#fff;font:600 15px Inter,"Segoe UI",system-ui,sans-serif;box-shadow:0 14px 34px -12px rgba(13,36,35,.7);cursor:pointer}
+#ptc-btn:hover{background:#316b5b}
+#ptc-btn svg{width:24px;height:24px}
+#ptc-btn:focus-visible,#ptc button:focus-visible,#ptc textarea:focus-visible,#ptc input:focus-visible,#ptc select:focus-visible{outline:3px solid #7fe0bf;outline-offset:2px}
+#ptc{position:fixed;right:18px;bottom:84px;z-index:9001;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));display:none;flex-direction:column;border-radius:20px;overflow:hidden;background:light-dark(#fff,#162220);color:light-dark(#142120,#e6efec);border:1px solid light-dark(#dfe6e2,#26332f);box-shadow:0 30px 70px -20px rgba(0,0,0,.45);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;color-scheme:light dark}
+#ptc.on{display:flex}
+#ptc .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0d2423;color:#e8f1ee}
+#ptc .hd b{display:block;font:800 16px Manrope,"Segoe UI",system-ui,sans-serif}
+#ptc .hd span{font-size:12.5px;color:#a9c2bb}
+#ptc .hd button{margin-left:auto;background:none;border:0;color:#e8f1ee;cursor:pointer;padding:6px;border-radius:8px;font-size:20px;line-height:1}
+#ptc .note{font-size:12px;line-height:1.45;padding:8px 14px;background:light-dark(#fff4e5,#2f2414);color:light-dark(#7a4a12,#f3c98b)}
+#ptc .note a{color:inherit}
+#ptc .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#ptc .m{max-width:86%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#ptc .m.a{align-self:flex-start;background:light-dark(#eef3f0,#1c2b28);border-bottom-left-radius:4px}
+#ptc .m.u{align-self:flex-end;background:#3A7D6B;color:#fff;border-bottom-right-radius:4px}
+#ptc .m a{color:inherit}
+#ptc .typing{align-self:flex-start;font-size:13px;color:light-dark(#4a5856,#a9b9b5)}
+#ptc .chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+#ptc .chip{border:1px solid light-dark(#cfd9d4,#33433f);background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer}
+#ptc .chip.tk{border-color:#3A7D6B;color:light-dark(#2c6656,#7fe0bf);font-weight:600}
+#ptc .ft{display:flex;gap:8px;padding:10px;border-top:1px solid light-dark(#dfe6e2,#26332f)}
+#ptc textarea{flex:1;resize:none;height:44px;max-height:120px;padding:10px 12px;border-radius:12px;border:1px solid light-dark(#cfd9d4,#33433f);background:light-dark(#f5f7f4,#0f1716);color:inherit;font:inherit}
+#ptc .send{width:44px;height:44px;border-radius:12px;border:0;background:#3A7D6B;color:#fff;cursor:pointer;display:grid;place-items:center}
+#ptc .send[disabled]{opacity:.5;cursor:default}
+#ptc .sub{display:flex;justify-content:space-between;gap:8px;padding:0 12px 10px;font-size:12px;color:light-dark(#4a5856,#a9b9b5)}
+#ptc .sub button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#ptc form.tf{display:grid;gap:8px;padding:2px}
+#ptc form.tf label{display:grid;gap:3px;font-size:13px}
+#ptc form.tf input,#ptc form.tf select,#ptc form.tf textarea{height:auto;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid light-dark(#cfd9d4,#33433f);background:light-dark(#f5f7f4,#0f1716);color:inherit}
+#ptc form.tf .row{display:flex;gap:8px;align-items:center;font-size:13px}
+#ptc form.tf .go{height:42px;border:0;border-radius:12px;background:#3A7D6B;color:#fff;font-weight:600;cursor:pointer}
+#ptc .err{color:#c4472c;font-size:13px}
+@media(max-width:520px){#ptc-btn span{display:none}#ptc-btn{padding:0 15px}#ptc{right:8px;bottom:80px;width:calc(100vw - 16px);height:calc(100vh - 96px)}}
+@media(prefers-reduced-motion:no-preference){#ptc.on{animation:ptcIn .18s ease-out}@keyframes ptcIn{from{opacity:0;transform:translateY(10px)}}}
+</style>
+<button id="ptc-btn" type="button" aria-controls="ptc" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span>Fragen? Chat</span></button>
+<section id="ptc" role="dialog" aria-modal="false" aria-label="Examenspuls Support-Chat">
+  <div class="hd"><div><b>Examenspuls Support</b><span>KI-Assistent · App, Codes, Shop &amp; Technik</span></div><button type="button" class="x" aria-label="Chat schließen">×</button></div>
+  <p class="note">Antworten kommen von einer KI (Claude von Anthropic) und können Fehler enthalten. Bitte keine Patientendaten, Passwörter oder Codes eingeben. <a href="datenschutz.html">Datenschutz</a></p>
+  <div class="log" aria-live="polite"></div>
+  <div class="ft"><textarea rows="1" maxlength="1500" placeholder="Deine Frage zu Examenspuls …" aria-label="Nachricht"></textarea><button type="button" class="send" aria-label="Senden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="sub"><span class="left"></span><button type="button" class="tkt">Ticket an das Team</button></div>
+</section>
+<script>
+{
+  const API = 'https://ntljihnkgmaudxaxlhoq.supabase.co/functions/v1/assist';
+  const $ = (s, el = document) => el.querySelector(s);
+  const box = $('#ptc'), btn = $('#ptc-btn'), log = $('.log', box), ta = $('textarea', box), send = $('.send', box);
+  const store = (() => { try { return { s: window.sessionStorage, l: window.localStorage }; } catch { return { s: null, l: null }; } })();
+  let msgs = [];
+  try { msgs = JSON.parse(store.s?.getItem('ptc-msgs') || '[]'); } catch { msgs = []; }
+  const save = () => { try { store.s?.setItem('ptc-msgs', JSON.stringify(msgs.slice(-30))); } catch {} };
+  const clientId = () => {
+    let id = null;
+    try { id = store.l?.getItem('ptc-id'); if (!id) { id = crypto.randomUUID(); store.l?.setItem('ptc-id', id); } } catch {}
+    return id || 'anon';
+  };
+  const linkify = (el, text) => {
+    for (const part of text.split(/(https?:\/\/[^\s)]+)/g)) {
+      if (/^https?:\/\//.test(part)) { const a = document.createElement('a'); a.href = part; a.textContent = part.replace(/^https:\/\/(www\.)?/, ''); a.target = '_blank'; a.rel = 'noopener'; el.append(a); }
+      else el.append(part);
+    }
+  };
+  const bubble = (role, text, ticket) => {
+    const d = document.createElement('div'); d.className = `m ${role === 'user' ? 'u' : 'a'}`; linkify(d, text); log.append(d);
+    if (ticket) { const c = document.createElement('div'); c.className = 'chips'; const b = document.createElement('button'); b.type = 'button'; b.className = 'chip tk'; b.textContent = 'Ticket erstellen'; b.onclick = ticketForm; c.append(b); log.append(c); }
+    log.scrollTop = log.scrollHeight;
+  };
+  const GREET = 'Hallo! Ich beantworte Fragen zu Examenspuls – App, Freischaltcodes, Shop und Technik. Pflege-Fachfragen oder Aufgaben beantworte ich nicht. Wie kann ich helfen?';
+  const render = () => {
+    log.textContent = '';
+    bubble('assistant', GREET);
+    if (!msgs.length) {
+      const c = document.createElement('div'); c.className = 'chips';
+      for (const q of ['Wo bekomme ich einen Code?', 'Windows warnt beim Installieren', 'Wie kündige ich das Abo?', 'Gibt es die App für Mac oder Handy?']) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = q; b.onclick = () => ask(q); c.append(b);
+      }
+      log.append(c);
+    }
+    for (const m of msgs) bubble(m.role, m.content, m.ticket);
+  };
+  const open = on => { box.classList.toggle('on', on); btn.setAttribute('aria-expanded', String(on)); if (on) { render(); setTimeout(() => ta.focus(), 30); } else btn.focus(); };
+  btn.onclick = () => open(!box.classList.contains('on'));
+  $('.x', box).onclick = () => open(false);
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+  let busy = false;
+  async function ask(text) {
+    text = String(text || '').trim(); if (!text || busy) return;
+    busy = true; send.disabled = true; ta.value = '';
+    msgs.push({ role: 'user', content: text.slice(0, 1500) }); save(); render();
+    const t = document.createElement('div'); t.className = 'typing'; t.textContent = 'Schreibt …'; log.append(t); log.scrollTop = log.scrollHeight;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'chat', where: 'web', client: clientId(), messages: msgs.slice(-12).map(({ role, content }) => ({ role, content })) }) }).then(x => x.json());
+      if (!r.ok) throw 0;
+      msgs.push({ role: 'assistant', content: r.reply, ticket: !!r.ticket });
+      $('.left', box).textContent = typeof r.left === 'number' && r.left <= 5 ? `Noch ${r.left} Nachricht${r.left === 1 ? '' : 'en'} heute` : '';
+    } catch {
+      msgs.push({ role: 'assistant', content: 'Ich bin gerade nicht erreichbar. Erstell gern ein Ticket – das Team antwortet per E-Mail.', ticket: true });
+    }
+    save(); busy = false; send.disabled = false; render(); ta.focus();
+  }
+  send.onclick = () => ask(ta.value);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(ta.value); } });
+  ta.addEventListener('input', () => { ta.style.height = '44px'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; });
+  $('.tkt', box).onclick = ticketForm;
+
+  function ticketForm() {
+    const lastQ = [...msgs].reverse().find(m => m.role === 'user')?.content || '';
+    const f = document.createElement('form'); f.className = 'tf'; f.noValidate = true;
+    f.innerHTML = `<b>Ticket an das Examenspuls-Team</b>
+      <label>E-Mail für die Antwort<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Name (optional)<input name="who" maxlength="120" autocomplete="name"></label>
+      <label>Thema<select name="category"><option value="license">Lizenz / Zugang</option><option value="shop">Kauf / Shop</option><option value="tech">Technisches Problem</option><option value="privacy">Meine Daten (Auskunft/Löschung)</option><option value="idea">Idee / Wunsch</option><option value="other">Sonstiges</option></select></label>
+      <label>Nachricht<textarea name="text" rows="4" maxlength="3000" required></textarea></label>
+      <span class="row"><input type="checkbox" name="tr" id="ptc-tr" ${msgs.length ? 'checked' : 'disabled'}><label for="ptc-tr" style="display:inline">Chat-Verlauf mitschicken</label></span>
+      <button class="go" type="submit">Ticket senden</button><p class="err" role="alert"></p>`;
+    f.text.value = lastQ;
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const err = $('.err', f), go = $('.go', f);
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.value.trim())) { err.textContent = 'Bitte eine gültige E-Mail-Adresse eingeben.'; return; }
+      if (f.text.value.trim().length < 5) { err.textContent = 'Bitte beschreib kurz dein Anliegen.'; return; }
+      go.disabled = true; go.textContent = 'Wird gesendet …';
+      const transcript = f.tr.checked ? msgs.map(m => `${m.role === 'user' ? 'Du' : 'Chat'}: ${m.content}`).join('\n') : '';
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ticket', where: 'web', client: clientId(), email: f.email.value.trim(), name: f.who.value.trim(), category: f.category.value, text: f.text.value.trim(), transcript }) }).then(x => x.json());
+        if (!r.ok) throw r;
+        msgs.push({ role: 'assistant', content: `Danke! Dein Ticket ${r.number} ist angekommen. Das Team antwortet dir per E-Mail.` }); save(); render();
+      } catch (x) {
+        err.textContent = x?.reason === 'limit' ? 'Heute wurden schon genug Tickets gesendet. Schreib gern direkt an support@examenspuls.de.' : 'Das hat nicht geklappt. Bitte versuch es nochmal oder schreib an support@examenspuls.de.';
+        go.disabled = false; go.textContent = 'Ticket senden';
+      }
+    };
+    log.append(f); log.scrollTop = log.scrollHeight; f.email.focus();
+  }
+}
+</script>
+
+<!-- Wartungshinweis (vom Admin geschaltet). Fragt den öffentlichen Status beim Lizenz-Server ab; ohne Antwort passiert nichts. -->
+<style>
+/* Menü: „Shop“ als eigener, farbiger Knopf (alle Seiten) */
+nav a.nav-shop{padding:7px 16px;border-radius:999px;background:#A9532C;color:#fff!important;font-weight:600;text-decoration:none}
+nav a.nav-shop:hover{background:#94481F}
+nav{align-items:center}
+#ptm{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;padding:20px;background:rgba(246,247,245,.97)}
+#ptm.on{display:grid}
+#ptm .ptm-box{max-width:520px;width:100%;background:#fff;border:1px solid #dfe5e2;border-radius:18px;padding:30px 26px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+#ptm h2{margin:0 0 10px;font-size:26px;color:#1f3d36}
+#ptm p{margin:10px 0;color:#2b3a36;line-height:1.55;font-size:16px}
+#ptm .ptm-why{background:#F6EBED;border-radius:10px;padding:10px 14px}
+#ptm .ptm-legal{margin-top:18px;font-size:13px;opacity:.8}
+#ptm .ptm-legal a{color:inherit;margin:0 6px}
+#ptm .ptm-gear{width:74px;height:74px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:#E4F1EC;font-size:38px}
+#ptm .ptm-gear span{display:inline-block;animation:ptmspin 6s linear infinite}
+@keyframes ptmspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#ptm .ptm-gear span{animation:none}}
+#ptm .ptm-dots{display:inline-flex;gap:5px;margin-left:6px;vertical-align:middle}
+#ptm .ptm-dots i{width:6px;height:6px;border-radius:50%;background:#3A7D6B;animation:ptmdot 1.2s infinite ease-in-out}
+#ptm .ptm-dots i:nth-child(2){animation-delay:.2s}#ptm .ptm-dots i:nth-child(3){animation-delay:.4s}
+@keyframes ptmdot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+#ptm .ptm-help{margin-top:14px;font-size:14.5px}
+#ptm .ptm-help a{color:#3A7D6B;font-weight:600}
+#ptm .ptm-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#ptm .ptm-btns a{padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #cfdad6;color:#1f3d36}
+#ptm .ptm-btns a.main{background:#3A7D6B;border-color:#3A7D6B;color:#fff}
+.ptm-planned{background:#E4F1EC!important;border-bottom-color:#3A7D6B!important}
+.ptm-bar{position:sticky;top:0;z-index:1000;background:#F6EBED;color:#2b3a36;padding:10px 16px;text-align:center;font-size:15px;border-bottom:1px solid #9B4D5B}
+@media (prefers-color-scheme:dark){#ptm .ptm-gear{background:#1f3a33}#ptm .ptm-btns a{color:#e7eeec;border-color:#2f4040}#ptm .ptm-help a{color:#7fe0bf}#ptm{background:rgba(17,26,26,.97)}#ptm .ptm-box{background:#182222;border-color:#263434}#ptm h2{color:#cfe3dd}#ptm p{color:#e7eeec}#ptm .ptm-why{background:#3a2a2e}.ptm-bar{background:#3a2a2e;color:#e7eeec}}
+</style>
+<div id="ptm" role="alertdialog" aria-modal="true" aria-labelledby="ptm-h" aria-describedby="ptm-t">
+  <div class="ptm-box">
+    <div class="ptm-gear" aria-hidden="true"><span>⚙️</span></div>
+    <h2 id="ptm-h">Wartungsarbeiten<span class="ptm-dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
+    <p id="ptm-t">Examenspuls wird gerade gewartet. Bitte schau später noch einmal vorbei.</p>
+    <p class="ptm-why" id="ptm-why" hidden></p>
+    <p id="ptm-until" hidden></p>
+    <div class="ptm-btns" id="ptm-btns" hidden><a class="main" href="index.html">Zur Startseite</a><a href="beta.html">Beta-Code anfordern</a></div>
+    <p class="ptm-help">Fragen oder Probleme? Schreib uns: <a href="mailto:support@examenspuls.de">support@examenspuls.de</a> – wir antworten so schnell wie möglich.</p>
+    <p class="ptm-legal"><a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="mailto:support@examenspuls.de">support@examenspuls.de</a></p>
+  </div>
+</div>
+<script>
+{
+  const API = 'https://ntljihnkgmaudxaxlhoq.supabase.co/rest/v1/rpc/maintenance_status', KEY = 'sb_publishable_Nnlhx_9BPjOCwezO0Wmq1w_emKiArLX';
+  const until = iso => {
+    const d = new Date(iso), now = new Date();
+    const time = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const day = d.toDateString() === now.toDateString() ? '' : d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) + ', ';
+    return 'Voraussichtlich bis ' + day + time + ' Uhr.';
+  };
+  const dropChat = () => { document.getElementById('ptc-btn')?.remove(); document.getElementById('ptc')?.remove(); };
+  fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(m => {
+      if (m && !m.active && m.planned && ['website', 'shop', 'support'].some(x => (m.planned.targets || []).includes(x))) {
+        const p = m.planned, s = new Date(p.starts);
+        const fmt = d => d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+        const bar = document.createElement('div');
+        bar.className = 'ptm-bar ptm-planned'; bar.setAttribute('role', 'status');
+        bar.textContent = 'Geplante Wartung am ' + fmt(s) + (p.until ? ' bis ' + new Date(p.until).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '') + (p.reason ? ': ' + p.reason : '') + '. In dieser Zeit ist Examenspuls kurz eingeschränkt.';
+        document.body.prepend(bar);
+        return;
+      }
+      if (!m || !m.active) return;
+      const t = m.targets || [];
+      if (t.includes('support')) dropChat();
+      if (t.includes('website')) {
+        const o = document.getElementById('ptm');
+        if (m.reason) { const w = document.getElementById('ptm-why'); w.textContent = 'Grund: ' + m.reason; w.hidden = false; }
+        if (m.until) { const u = document.getElementById('ptm-until'); u.textContent = until(m.until); u.hidden = false; }
+        o.classList.add('on'); document.documentElement.style.overflow = 'hidden'; dropChat();
+        [...document.body.children].forEach(el => { if (el !== o && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') { el.inert = true; el.setAttribute('aria-hidden', 'true'); } });
+        o.querySelector('a')?.focus();
+        return;
+      }
+      // Shop in Wartung: Shop-Seiten komplett sperren – nur das Fenster, außenrum ist nichts klickbar
+      if (t.includes('shop') && (document.querySelector('form[data-product]') || /\/(shop|danke)[^/]*$/.test(location.pathname))) {
+        window.__ptShopMaint = true;
+        const o = document.getElementById('ptm');
+        document.getElementById('ptm-h').firstChild.textContent = 'Der Shop ist gerade in Wartung';
+        document.getElementById('ptm-t').textContent = 'Käufe sind im Moment nicht möglich. Alles andere auf examenspuls.de funktioniert ganz normal.';
+        if (m.reason) { const w = document.getElementById('ptm-why'); w.textContent = m.reason; w.hidden = false; }
+        if (m.until) { const u = document.getElementById('ptm-until'); u.textContent = until(m.until); u.hidden = false; }
+        document.getElementById('ptm-btns').hidden = false;
+        o.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+        [...document.body.children].forEach(el => { if (el !== o && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') { el.inert = true; el.setAttribute('aria-hidden', 'true'); } });
+        o.querySelector('a')?.focus();
+      }
+    })
+    .catch(() => {});
+}
+</script>
+
+<script>/* Examenspuls · Weihnachtszeit (1. Dezember bis 6. Januar)
+ *
+ * Eine Datei für alles: Website (wird als <script> eingebettet), Schüler-App,
+ * Browser-Admin und Windows-Admin (werden importiert). Keine Exporte –
+ * alles hängt an window.PTXmas.
+ *
+ * - <html class="xmas"> nur in der Saison (Test: ?xmas=1, aus: ?xmas=0)
+ * - leiser, spärlicher Schnee (Canvas, klickt nicht mit, pausiert im Hintergrund,
+ *   aus bei „Bewegung reduzieren“)
+ * - Mütze am Logo (.ptx-hat / Website: .brand)
+ * - Spieluhr mit gemeinfreien Melodien, nur auf Klick, Standard aus:
+ *   „Stille Nacht“ (Franz Xaver Gruber, 1818) und „Jingle Bells“ (James Lord Pierpont, 1857).
+ *   Kein Tonträger, keine Aufnahme – die Töne entstehen im Browser (WebAudio).
+ */
+(function () {
+  if (typeof window === 'undefined' || window.PTXmas) return;
+
+  const q = (() => { try { return location.search || ''; } catch { return ''; } })();
+  const now = new Date();
+  const m = now.getMonth();
+  const d = now.getDate();
+  const season = /[?&]xmas=1/.test(q) || (!/[?&]xmas=0/.test(q) && (m === 11 || (m === 0 && d <= 6)));
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* privat */ } },
+  };
+  const K_MUSIC = 'pt-xmas-music';
+  const K_SNOW = 'pt-xmas-snow';
+
+  const api = {
+    season,
+    playing: false,
+    wantMusic: store.get(K_MUSIC) === '1',
+    button,
+    float: floatButton,
+    toggle,
+    stop,
+    hold,
+    snow: { on: () => setSnow(true), off: () => setSnow(false) },
+  };
+  window.PTXmas = api;
+  if (!season) return;
+
+  const html = document.documentElement;
+  html.classList.add('xmas');
+
+  /* ---------- Aussehen ---------- */
+  const HAT = "data:image/svg+xml," + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'>" +
+    "<path d='M9 40C13 22 27 7 47 9c8 1 12 8 11 17l-6-1c0-6-3-9-8-8-10 2-15 12-16 23z' fill='#d62839'/>" +
+    "<path d='M26 21c5-6 11-9 18-9' stroke='#a51d2d' stroke-width='2' fill='none' stroke-linecap='round' opacity='.5'/>" +
+    "<rect x='4' y='37' width='38' height='11' rx='5.5' fill='#fff'/>" +
+    "<circle cx='55' cy='27' r='6.5' fill='#fff'/></svg>");
+
+  const css = `
+.ptx-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147482000}
+.ptx-hat{position:relative;display:inline-block;line-height:0;flex:none}
+.xmas .ptx-hat::after{content:"";position:absolute;left:-22%;top:-40%;width:78%;height:64%;
+  background:url("${HAT}") no-repeat center/contain;transform:rotate(-16deg);pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.xmas .brand{position:relative}
+.xmas a.brand>img:first-child{position:relative}
+.xmas a.brand::before{content:"";position:absolute;left:-9px;top:-15px;width:27px;height:22px;
+  background:url("${HAT}") no-repeat center/contain;transform:rotate(-16deg);pointer-events:none;z-index:1;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ptx-btn{appearance:none;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.10);color:inherit;
+  width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none;
+  transition:background .2s,box-shadow .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.ptx-btn:hover{background:rgba(127,127,127,.18)}
+.ptx-btn:active{transform:scale(.94)}
+.ptx-btn:focus-visible{outline:2px solid #d62839;outline-offset:2px}
+.ptx-btn svg{width:17px;height:17px;display:block}
+.ptx-btn[aria-pressed="true"]{background:rgba(214,40,57,.14);border-color:rgba(214,40,57,.45);color:#d62839;
+  box-shadow:0 0 0 4px rgba(214,40,57,.08)}
+.ptx-btn[aria-pressed="true"] .ptx-note{animation:ptx-bob 1.2s ease-in-out infinite}
+.ptx-float{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:2147482500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(255,255,255,.72);color:#2b2f36;
+  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ptx-float:hover{background:rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){.ptx-float{background:rgba(30,34,40,.72);color:#e9edf2}.ptx-float:hover{background:rgba(30,34,40,.9)}}
+@media (max-width:600px){.ptx-float{width:30px;height:30px;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));opacity:.85}.ptx-float svg{width:15px;height:15px}}
+@keyframes ptx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@media (prefers-reduced-motion:reduce){.ptx-btn[aria-pressed="true"] .ptx-note{animation:none}}
+@media print{.ptx-snow,.ptx-btn{display:none!important}}
+`;
+
+  function whenBody(fn) {
+    if (document.body) fn();
+    else document.addEventListener('DOMContentLoaded', fn, { once: true });
+  }
+
+  function addStyle() {
+    if (document.getElementById('ptx-style')) return;
+    const s = document.createElement('style');
+    s.id = 'ptx-style';
+    s.textContent = css;
+    (document.head || html).appendChild(s);
+  }
+  addStyle();
+
+  /* ---------- Schnee ---------- */
+  const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)'); } catch { return null; } })();
+  let snowOn = store.get(K_SNOW) !== '0';
+  let cv = null, ctx2 = null, flakes = [], raf = 0, last = 0, W = 0, H = 0, dpr = 1, sprite = null, rz = 0;
+  const SR = 8, SS = SR * 2 + 4;               // Flocke einmal vorgezeichnet (Radius 8, mit Rand), dann nur noch skaliert kopiert
+  function makeSprite() {
+    const s = document.createElement('canvas');
+    s.width = s.height = SS;
+    const c = s.getContext('2d');
+    c.beginPath(); c.arc(SS / 2, SS / 2, SR, 0, Math.PI * 2);
+    c.fillStyle = '#fff'; c.fill();
+    c.lineWidth = 2.4; c.strokeStyle = 'rgba(110,135,170,.45)'; c.stroke();
+    return s;
+  }
+
+  function sizeCanvas() {
+    if (!cv) return;
+    dpr = 1;   // Leistung: kleine weiche Flocken brauchen keine Retina-Auflösung (spart bis zu 75 % Zeichenarbeit)
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(34, Math.max(14, (W * H) / 52000)));
+    while (flakes.length < n) flakes.push(flake(true));
+    flakes.length = n;
+  }
+  function flake(anywhere) {
+    const r = 0.8 + Math.random() * 1.9;
+    return {
+      x: Math.random() * (W || 1000),
+      y: anywhere ? Math.random() * (H || 800) : -6,
+      r,
+      vy: 9 + r * 7 + Math.random() * 6,       // px/s – langsam
+      sway: 6 + Math.random() * 14,
+      ph: Math.random() * Math.PI * 2,
+      a: 0.35 + Math.random() * 0.4,
+    };
+  }
+  // Läuft mit der Bildwiederholrate des Bildschirms (60/120/144/240 Hz) – flüssig, aber billig:
+  // je Flocke nur ein drawImage der vorgezeichneten Flocke statt Pfad + Füllung + Rand.
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    if (last && t - last < 31) return;          // Leistung: höchstens ~30 Bilder/s – Schnee fällt langsam, mehr sieht man nicht
+    if (document.hidden) { last = t; return; }
+    const dt = last ? Math.min(0.1, (t - last) / 1000) : 0.033;
+    last = t;
+    ctx2.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.vy * dt;
+      f.ph += dt * 0.9;
+      const x = f.x + Math.sin(f.ph) * f.sway;
+      if (f.y > H + 6) Object.assign(f, flake(false));
+      const d = (f.r / SR) * SS;
+      ctx2.globalAlpha = f.a;
+      ctx2.drawImage(sprite, x - d / 2, f.y - d / 2, d, d);
+    }
+    ctx2.globalAlpha = 1;
+  }
+  // App-Schalter „Weniger Bewegung“ (Profil, src/student/a11y.js) setzt data-motion="reduce" an <html>
+  const calmApp = () => html.dataset.motion === 'reduce';
+  function startSnow() {
+    if (cv || !snowOn || (reduce && reduce.matches) || calmApp()) return;
+    whenBody(() => {
+      if (cv) return;
+      cv = document.createElement('canvas');
+      cv.className = 'ptx-snow';
+      cv.setAttribute('aria-hidden', 'true');
+      ctx2 = cv.getContext('2d');
+      if (!ctx2) { cv = null; return; }
+      if (!sprite) sprite = makeSprite();
+      document.body.appendChild(cv);
+      sizeCanvas();
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    });
+  }
+  function stopSnow() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (cv) cv.remove();
+    cv = null; ctx2 = null; flakes = [];
+  }
+  function setSnow(on) {
+    snowOn = !!on;
+    store.set(K_SNOW, on ? '1' : '0');
+    on ? startSnow() : stopSnow();
+  }
+  // Beim Fensterwechsel/Maximieren kommen viele resize-Ereignisse: höchstens einmal pro Bild neu anlegen
+  window.addEventListener('resize', () => { if (rz) return; rz = requestAnimationFrame(() => { rz = 0; sizeCanvas(); }); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (cv && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  });
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', () => (reduce.matches ? stopSnow() : startSnow()));
+  api.calm = on => (on ? stopSnow() : startSnow());
+  startSnow();
+
+  /* ---------- Spieluhr ---------- */
+  // MIDI-Notennummern: C4 = 60. Dauer in Schlägen.
+  const N = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77, G5: 79, A5: 81 };
+  // „Stille Nacht“ (Gruber 1818) – Einheit: Sechzehntel im 6/8-Takt, eine Oktave höher gespielt
+  const SILENT = (() => {
+    const a = [['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6]];
+    const b = [['A4', 4], ['A4', 2], ['C5', 3], ['B4', 1], ['A4', 2], ['G4', 3], ['A4', 1], ['G4', 2], ['E4', 6]];
+    return [
+      ...a, ...a,
+      ['D5', 4], ['D5', 2], ['B4', 6], ['C5', 4], ['C5', 2], ['G4', 6],
+      ...b, ...b,
+      ['D5', 4], ['D5', 2], ['F5', 3], ['D5', 1], ['B4', 2], ['C5', 6], ['E5', 6],
+      ['C5', 3], ['G4', 1], ['E4', 2], ['G4', 3], ['F4', 1], ['D4', 2], ['C4', 12],
+    ].map(([n, u]) => [N[n] + 12, u * 0.19]);
+  })();
+  // „Jingle Bells“-Refrain (Pierpont 1857) – Einheit: Viertel
+  const JINGLE = (() => {
+    const e3 = [['E5', 1], ['E5', 1], ['E5', 2]];
+    const run = [['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4]];
+    const f = [['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5]];
+    return [
+      ...e3, ...e3, ...run, ...f,
+      ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
+      ...e3, ...e3, ...run, ...f,
+      ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4],
+    ].map(([n, u]) => [N[n], u * 0.27]);
+  })();
+  const SONGS = [SILENT, JINGLE];
+
+  let ac = null, master = null, songIx = 0, nextTimer = 0;
+  const freq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+  function note(t, midi, dur) {
+    const f = freq(midi);
+    const g = ac.createGain();
+    const len = Math.min(1.4, Math.max(0.45, dur * 1.8));
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(1, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    g.connect(master);
+    const o1 = ac.createOscillator();
+    o1.type = 'sine'; o1.frequency.value = f; o1.connect(g);
+    const g2 = ac.createGain();                // leiser Oberton → Spieluhr-Klang
+    g2.gain.value = 0.22; g2.connect(g);
+    const o2 = ac.createOscillator();
+    o2.type = 'sine'; o2.frequency.value = f * 3.01; o2.connect(g2);
+    o1.start(t); o2.start(t);
+    o1.stop(t + len + 0.02); o2.stop(t + len + 0.02);
+  }
+
+  function queueSong() {
+    if (!api.playing || !ac) return;
+    const song = SONGS[songIx % SONGS.length];
+    songIx++;
+    let t = ac.currentTime + 0.12;
+    for (const [midi, dur] of song) { note(t, midi, dur); t += dur; }
+    const pause = 2.6;
+    nextTimer = setTimeout(queueSong, Math.max(200, (t - ac.currentTime + pause) * 1000));
+  }
+
+  function play() {
+    if (api.playing || held) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!ac) ac = new AC();
+      if (ac.state === 'suspended') ac.resume();
+      master = ac.createGain();
+      master.gain.value = 0.0001;
+      master.gain.exponentialRampToValueAtTime(0.055, ac.currentTime + 0.4);  // bewusst leise
+      master.connect(ac.destination);
+      api.playing = true;
+      queueSong();
+    } catch { api.playing = false; }
+    sync();
+  }
+
+  function stop() {
+    clearTimeout(nextTimer);
+    api.playing = false;
+    if (ac && master) {
+      const m0 = master;
+      try { m0.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08); } catch { /* egal */ }
+      setTimeout(() => { try { m0.disconnect(); } catch { /* egal */ } }, 450);
+    }
+    master = null;
+    sync();
+  }
+
+  // Login-Seiten (Login-Musik) halten die Weihnachtsmusik an, ohne die Einstellung zu ändern.
+  let held = false, gestured = false;
+  function hold(on) {
+    if (!season) return;
+    held = !!on;
+    if (held) { if (api.playing) stop(); }
+    else if (api.wantMusic && gestured) play();
+  }
+
+  function toggle() {
+    api.wantMusic = !api.wantMusic;
+    store.set(K_MUSIC, api.wantMusic ? '1' : '0');
+    api.wantMusic ? play() : stop();
+  }
+
+  // Wer die Musik eingeschaltet gelassen hat, hört sie nach dem ersten Klick wieder
+  // (Browser erlauben Ton erst nach einer Bedienung).
+  function firstGesture(e) {
+    gestured = true;
+    if (!api.wantMusic || api.playing || held) return;
+    if (e.target && e.target.closest && e.target.closest('.ptx-btn')) return;
+    play();
+  }
+  window.addEventListener('pointerdown', firstGesture, true);
+  window.addEventListener('keydown', firstGesture, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (document.hidden) ac.suspend && ac.suspend();
+    else if (api.playing) ac.resume && ac.resume();
+  });
+
+  const NOTE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<g class="ptx-note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></svg>';
+
+  function sync(extra) {
+    const all = new Set(document.querySelectorAll('.ptx-btn'));
+    if (extra) all.add(extra);
+    for (const b of all) {
+      const on = !!api.wantMusic;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = on ? 'Weihnachtsmusik ausschalten' : 'Leise Weihnachtsmusik einschalten';
+      b.title = label;
+      b.setAttribute('aria-label', label);
+    }
+  }
+
+  function button(extraClass) {
+    if (!season) return null;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ptx-btn' + (extraClass ? ' ' + extraClass : '');
+    b.innerHTML = NOTE_SVG;
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(); });
+    sync(b);
+    return b;
+  }
+
+  let floating = null;
+  function floatButton() {
+    if (!season) return null;
+    if (floating) return floating;
+    floating = button('ptx-float');
+    whenBody(() => document.body.appendChild(floating));
+    return floating;
+  }
+})();
+</script>
+<script>window.PTXmas&&PTXmas.float()</script>
+</body>
+</html>

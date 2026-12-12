@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13312E">
+<meta name="author" content="Max Nowak">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Examenspuls">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9PtkkXDQbd6jRB9283T7/34Kg1P8lcPHuWNDb+ZMH/w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ntljihnkgmaudxaxlhoq.supabase.co https://examenspuls.de; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Examenspuls</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app-7fc86124b1.css">
+<style>
+#ep-a2hs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:998;display:none;gap:10px;align-items:center;
+ background:#fff;color:#142120;border-radius:14px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,sans-serif}
+#ep-a2hs b{display:block;font-size:15px}#ep-a2hs button{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:#4a5856;padding:4px 6px}
+</style>
+</head>
+<body>
+<div id="pre-splash" style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(1400px 900px at 50% 40%,#1F4A44 0%,#13312E 48%,#0A1918 100%)"><img src="icon-192.png" width="72" height="72" alt="" style="border-radius:16px;margin-top:-140px"></div>
+<div id="root"></div>
+<div id="ep-a2hs" role="note"><span><b>Als App speichern – wichtig für deinen Lernstand</b>Tippe auf <span aria-label="Teilen">&#x2B06;&#xFE0E;</span> „Teilen“ und dann „Zum Home-Bildschirm“. Im normalen Safari-Tab löscht iOS die Daten einer Website, wenn du sie 7 Tage nicht öffnest.</span><button type="button" aria-label="Schließen" id="ep-a2hs-x">&times;</button></div>
+<noscript>Examenspuls benötigt JavaScript.</noscript>
+<script>
+(function () {
+  // iPhone/iPad im Safari (nicht als Home-Bildschirm-App): Hinweis zeigen
+  try {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !navigator.standalone && !localStorage.getItem('ep-a2hs')) document.getElementById('ep-a2hs').style.display = 'flex';
+    document.getElementById('ep-a2hs-x').addEventListener('click', function () {
+      document.getElementById('ep-a2hs').style.display = 'none';
+      try { localStorage.setItem('ep-a2hs', '1'); } catch (e) {}
+    });
+  } catch (e) {}
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  var started = false;
+  function boot() { if (started) return; started = true; var s = document.createElement('script'); s.src = 'app-bc15f4fa69.js'; document.body.appendChild(s); }
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  try {
+    var r = indexedDB.open('examenspuls', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+    r.onerror = boot;
+    r.onsuccess = function () {
+      var db = r.result, g;
+      try { g = db.transaction('kv', 'readonly').objectStore('kv').get('content'); } catch (e) { db.close(); return boot(); }
+      g.onerror = function () { db.close(); boot(); };
+      g.onsuccess = function () {
+        var rec = g.result; db.close();
+        if (!rec || !rec.key || !rec.data) return boot();
+        crypto.subtle.importKey('raw', b64(rec.key), 'AES-GCM', false, ['decrypt'])
+          .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(rec.iv) }, k, rec.data); })
+          .then(function (p) { return new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).json(); })
+          .then(function (j) {
+            window.__EP_CONTENT__ = { packs: j.packs || [], media: j.media || [] };
+            window.__EP_NOTES__ = j.notes || [];
+            window.__EP_CONTENT_VER__ = rec.ver;
+            try { sessionStorage.removeItem('ep-gate'); } catch (e) {}
+          })
+          .catch(function (e) { window.__EP_CONTENT_ERR__ = String(e && e.message || e); })
+          .then(boot);
+      };
+    };
+  } catch (e) { boot(); }
+  setTimeout(boot, 8000); // Notbremse: nie hängen bleiben
+})();
+</script>
+</body>
+</html>

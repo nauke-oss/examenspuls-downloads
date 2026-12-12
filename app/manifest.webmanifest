@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "Examenspuls",
+  "short_name": "Examenspuls",
+  "description": "Lern-App für die generalistische Pflegeausbildung",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": [
+    "education"
+  ],
+  "background_color": "#13312E",
+  "theme_color": "#13312E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
