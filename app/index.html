@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13312E">
+<meta name="author" content="Max Nowak">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Examenspuls">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Bnu0MtMtRub/6vFN8nsJ6UJxGnaKKViNe6wmO+fE9gI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ntljihnkgmaudxaxlhoq.supabase.co https://examenspuls.de; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Examenspuls</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app-7c6ce97f93.css">
+<style>
+#ep-a2hs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:998;display:none;gap:10px;align-items:center;
+ background:#fff;color:#142120;border-radius:14px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,sans-serif}
+#ep-a2hs b{display:block;font-size:15px}#ep-a2hs button{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:#4a5856;padding:4px 6px}
+#ep-upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:8px;
+ width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;background:#13312E;color:#fff;border-radius:16px;padding:8px 6px 8px 16px;
+ box-shadow:0 8px 30px rgba(0,0,0,.3);font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+#ep-upd span{min-width:0}
+#ep-upd button{border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+#ep-upd-go{border-radius:999px;background:#fff;color:#13312E;font-size:14px;font-weight:700;padding:9px 14px}
+#ep-upd-go:disabled{opacity:.6}
+#ep-upd-x{background:none;color:#cfe3df;font-size:22px;line-height:1;padding:4px 8px}
+[data-theme="dark"] #ep-upd{background:#E6F2EF;color:#13312E}
+[data-theme="dark"] #ep-upd-go{background:#13312E;color:#fff}
+[data-theme="dark"] #ep-upd-x{color:#3d5653}
+@media (max-width:860px){#ep-upd{bottom:calc(80px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<!-- splash:start – Startbildschirm, sofort sichtbar (ohne JavaScript). Stil: src/student/splash.css, Ablauf und Ende: src/student/splash.jsx.
+     tools/make-webapp.mjs übernimmt diesen Block für die Web-App. Alles, was sich bewegt, läuft über transform/opacity → bleibt flüssig, auch wenn die App im Hintergrund lädt. -->
+<div id="pre-splash" class="splash" role="status" aria-live="polite" aria-label="Examenspuls wird gestartet">
+<div class="splash-glow" aria-hidden="true"></div>
+<div class="splash-ecg" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="ecg-base" d="M0 60 L240 60 L240 60 L264 50 L286 60 L310 60 L322 66 L338 8 L354 104 L366 60 L410 60 L438 44 L468 60 L760 60 L760 60 L784 50 L806 60 L830 60 L842 66 L858 8 L874 104 L886 60 L930 60 L958 44 L988 60 L1200 60" vector-effect="non-scaling-stroke"/></svg><div class="ecg-win"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="ecg-hot" d="M0 60 L240 60 L240 60 L264 50 L286 60 L310 60 L322 66 L338 8 L354 104 L366 60 L410 60 L438 44 L468 60 L760 60 L760 60 L784 50 L806 60 L830 60 L842 66 L858 8 L874 104 L886 60 L930 60 L958 44 L988 60 L1200 60" vector-effect="non-scaling-stroke"/></svg></div></div>
+<div class="splash-center">
+<img class="splash-logo" src="icon-192.png" width="92" height="92" alt="">
+<h1 class="splash-title">Examenspuls <span class="beta-badge">Beta</span></h1>
+<p class="splash-tag">Dein Lernbegleiter für die generalistische Pflegeausbildung – vom ersten Lernfeld bis zum Examen.</p>
+<div class="splash-chips"><span data-sp="items" hidden></span><span data-sp="lfs" hidden></span><span>Examenstraining</span><span>Praxisanleitung</span></div>
+</div>
+<div class="splash-foot">
+<div class="splash-meta"><span data-sp="step">Examenspuls wird gestartet</span><span class="splash-pct" data-sp="pct"></span></div>
+<div class="splash-track" role="progressbar" aria-label="Laden"><i></i></div>
+<div class="splash-sign"><span data-sp="ver"></span>© 2026 Max Nowak</div>
+</div>
+</div>
+<!-- splash:end -->
+<div id="root"></div>
+<div id="ep-a2hs" role="note"><span><b>Als App speichern – wichtig für deinen Lernstand</b>Tippe auf <span aria-label="Teilen">&#x2B06;&#xFE0E;</span> „Teilen“ und dann „Zum Home-Bildschirm“. Im normalen Safari-Tab löscht iOS die Daten einer Website, wenn du sie 7 Tage nicht öffnest.</span><button type="button" aria-label="Schließen" id="ep-a2hs-x">&times;</button></div>
+<noscript>Examenspuls benötigt JavaScript.</noscript>
+<script>
+(function () {
+  // iPhone/iPad im Safari (nicht als Home-Bildschirm-App): Hinweis zeigen
+  try {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !navigator.standalone && !localStorage.getItem('ep-a2hs')) document.getElementById('ep-a2hs').style.display = 'flex';
+    document.getElementById('ep-a2hs-x').addEventListener('click', function () {
+      document.getElementById('ep-a2hs').style.display = 'none';
+      try { localStorage.setItem('ep-a2hs', '1'); } catch (e) {}
+    });
+  } catch (e) {}
+  // Neue Version bereit → kleiner Hinweis unten mittig. „Neu laden“: wartende Version übernimmt, Seite lädt EINMAL neu
+  // (nur nach Tippen – nie von selbst, keine Schleife). Ist die Seite schon die neue Version: still übernehmen.
+  try {
+    var sw = navigator.serviceWorker, BUILD = '258ebddef4', wanted = false, reloading = false, hidden = false, last = Date.now();
+    var reload = function () { if (!reloading) { reloading = true; location.reload(); } };
+    sw.addEventListener('controllerchange', function () { if (wanted) reload(); });
+    var show = function (reg) {
+      if (hidden || document.getElementById('ep-upd')) return;
+      var en = /^en/i.test(document.documentElement.lang || navigator.language || '');
+      var bar = document.createElement('div'), t = document.createElement('span'), go = document.createElement('button'), x = document.createElement('button');
+      bar.id = 'ep-upd'; bar.setAttribute('role', 'status'); bar.setAttribute('aria-live', 'polite');
+      t.textContent = en ? 'New version available' : 'Neue Version verfügbar';
+      go.type = x.type = 'button'; go.id = 'ep-upd-go'; x.id = 'ep-upd-x';
+      go.textContent = en ? 'Reload' : 'Neu laden';
+      x.textContent = '\u00d7'; x.setAttribute('aria-label', en ? 'Later' : 'Später');
+      go.addEventListener('click', function () {
+        go.disabled = true; wanted = true;
+        if (reg.waiting) reg.waiting.postMessage({ type: 'ep-skip' }); else reload();
+        setTimeout(reload, 4000); // Sicherheitsnetz, falls der Wechsel ausbleibt – trotzdem nur dieses eine Mal
+      });
+      x.addEventListener('click', function () { hidden = true; bar.parentNode && bar.parentNode.removeChild(bar); });
+      bar.appendChild(t); bar.appendChild(go); bar.appendChild(x);
+      var a = document.getElementById('ep-a2hs'); // Safari-Hinweis „Zum Home-Bildschirm“ sichtbar → darüber stellen
+      if (a && a.style.display === 'flex') bar.style.bottom = 'calc(' + (a.offsetHeight + 24) + 'px + env(safe-area-inset-bottom))';
+      document.body.appendChild(bar);
+    };
+    var check = function (reg) {
+      var w = reg.waiting, done = false;
+      if (!w || !sw.controller) return; // allererster Start: nichts anzeigen
+      var answer = function (v) { if (done) return; done = true; if (v === BUILD) w.postMessage({ type: 'ep-skip' }); else show(reg); };
+      try { var ch = new MessageChannel(); ch.port1.onmessage = function (e) { answer(e.data); }; w.postMessage({ type: 'ep-version' }, [ch.port2]); } catch (e) { answer(null); }
+      setTimeout(function () { answer(null); }, 3000);
+    };
+    sw.register('sw.js').then(function (reg) {
+      check(reg);
+      reg.addEventListener('updatefound', function () {
+        var n = reg.installing;
+        if (n) n.addEventListener('statechange', function () { if (n.state === 'installed') check(reg); });
+      });
+      // Handy-Apps bleiben oft tagelang im Hintergrund offen: beim Zurückholen (höchstens alle 30 Min.) nachsehen
+      var look = function () {
+        if (document.visibilityState !== 'visible' || Date.now() - last < 18e5) return;
+        last = Date.now(); try { var p = reg.update(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      };
+      document.addEventListener('visibilitychange', look);
+      setInterval(look, 36e5);
+    }).catch(function () {});
+  } catch (e) {}
+  var started = false;
+  function boot() { if (started) return; started = true; var s = document.createElement('script'); s.src = 'app-af0e516fbe.js'; document.body.appendChild(s); }
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  try {
+    var r = indexedDB.open('examenspuls', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+    r.onerror = boot;
+    r.onsuccess = function () {
+      var db = r.result, g;
+      try { g = db.transaction('kv', 'readonly').objectStore('kv').get('content'); } catch (e) { db.close(); return boot(); }
+      g.onerror = function () { db.close(); boot(); };
+      g.onsuccess = function () {
+        var rec = g.result; db.close();
+        if (!rec || !rec.key || !rec.data) return boot();
+        crypto.subtle.importKey('raw', b64(rec.key), 'AES-GCM', false, ['decrypt'])
+          .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(rec.iv) }, k, rec.data); })
+          .then(function (p) { return new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).json(); })
+          .then(function (j) {
+            window.__EP_CONTENT__ = { packs: j.packs || [], media: j.media || [] };
+            window.__EP_NOTES__ = j.notes || [];
+            window.__EP_CONTENT_VER__ = rec.ver;
+            try { sessionStorage.removeItem('ep-gate'); } catch (e) {}
+          })
+          .catch(function (e) { window.__EP_CONTENT_ERR__ = String(e && e.message || e); })
+          .then(boot);
+      };
+    };
+  } catch (e) { boot(); }
+  setTimeout(boot, 8000); // Notbremse: nie hängen bleiben
+})();
+</script>
+</body>
+</html>
