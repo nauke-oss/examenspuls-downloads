@@ -1,0 +1,7 @@
+# Sicherheitslücke in Examenspuls gefunden? Bitte vertraulich an diese Adresse melden – danke!
+# Found a security issue in Examenspuls? Please report it privately – thank you!
+Contact: mailto:support@examenspuls.de
+Expires: 2027-12-21T20:29:54Z
+Preferred-Languages: de, en
+Canonical: https://examenspuls.de/.well-known/security.txt
+Policy: https://examenspuls.de/sicherheit.html

@@ -1,0 +1,92 @@
+{
+  "id": "./",
+  "name": "Examenspuls",
+  "short_name": "Examenspuls",
+  "description": "Lern-App für die generalistische Pflegeausbildung und die Examensvorbereitung – auch offline",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": [
+    "education",
+    "medical"
+  ],
+  "background_color": "#0F2240",
+  "theme_color": "#0F2240",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Heute lernen",
+      "short_name": "Heute lernen",
+      "description": "Nächste Einheit aus deinem Lernplan",
+      "url": "./#start=heute",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Schnelle Runde",
+      "short_name": "Schnelle Runde",
+      "description": "5 gemischte Aufgaben",
+      "url": "./#start=runde",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Karteikarten",
+      "short_name": "Karteikarten",
+      "description": "12 Karten, fällige zuerst",
+      "url": "./#start=karten",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Notfall live",
+      "short_name": "Notfall live",
+      "description": "Notfälle als Simulation",
+      "url": "./#start=notfall",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
