@@ -1,0 +1,1 @@
+import{c as t,d as o}from"./app-cfa5d26484.js";t();o();var n=null,c=()=>{let e=n;return n=null,e};function p(e){n=e,typeof window<"u"&&window.dispatchEvent(new CustomEvent("open-special"))}export{c as a,p as b};
